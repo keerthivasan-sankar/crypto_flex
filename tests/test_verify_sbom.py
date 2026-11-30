@@ -544,7 +544,8 @@ def test_dependency_graph_missing_direct_relationship(tmp_path, standard_envs):
     ]
     base_sbom = build_sbom(components=base_components, dependencies=base_deps)
     base_path = save_sbom(tmp_path / "SBOM-missing-direct-rel.json", base_sbom)
-    run_verify(base_path, pqc_path, base_env, pqc_env, expect_success=False)
+    proc = run_verify(base_path, pqc_path, base_env, pqc_env, expect_success=False)
+    assert "missing required direct runtime dependencies" in proc.stderr
 
 
 def test_package_name_normalization_pep503_equivalent(tmp_path):
