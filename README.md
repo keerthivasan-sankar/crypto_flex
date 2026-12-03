@@ -6,7 +6,7 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
 
 Version: 0.5.5
-Status: RELEASE CANDIDATE / research prototype
+Status: research prototype (latest release: v0.5.5)
 
 A local-first crypto-agility policy engine for Python.
 
@@ -110,15 +110,18 @@ with open("archive.tar.cflx", "rb") as fin, open("archive.tar", "wb") as fout:
 
 ### Crypto-Agility Migration Tooling
 
-Re-encrypt existing `.cflx` files or stream payloads under a target `PublicBundle` (e.g., upgrading legacy `classical_only` ciphertexts to `hybrid_standard` PQC):
+Re-encrypt existing `.cflx` payloads or `.cflx` files from disk under a target `PublicBundle` (e.g., upgrading legacy `classical_only` ciphertexts to `hybrid_standard` PQC):
 
 ```python
-from cryptoflex import establish_keys, migrate, migrate_stream
+from cryptoflex import migrate, migrate_file, migrate_stream
 
 # Re-encrypt an in-memory blob to a new public bundle
 migrated_blob = migrate(old_keyset.private_handles, old_blob, new_bundle)
 
-# Re-encrypt a large file stream
+# Re-encrypt a .cflx file from disk (pass stream=True for chunked streaming)
+migrate_file(old_keyset.private_handles, "old.cflx", "migrated.cflx", new_bundle)
+
+# Re-encrypt a large file stream directly
 with open("old.cflx", "rb") as fin, open("migrated.cflx", "wb") as fout:
     migrate_stream(old_keyset.private_handles, fin, fout, new_bundle)
 ```
@@ -248,6 +251,16 @@ CryptoFlex enforces strict supply-chain security controls during candidate packa
 - **Integrity Manifests & Provenance:** Generates `dist/SHA256SUMS.txt` for all release artifacts and creates cryptographic build provenance attestations via GitHub Actions (`actions/attest-build-provenance`).
 
 For complete details, see [Software Bill of Materials (SBOM)](docs/SBOM.md) and [Packaging & Supply Chain Distribution](docs/PACKAGING.md).
+
+### Verifying releases
+
+The GitHub Release for v0.5.5 includes six assets: `cryptoflex-0.5.5-py3-none-any.whl`, `cryptoflex-0.5.5.tar.gz`, `SBOM.json`, `SBOM-pqc.json`, `metadata.json` and `SHA256SUMS.txt`. The wheel and sdist are attested with SLSA build provenance, and attestation runs only on `v*` tag pushes. Verify a downloaded file with:
+
+```bash
+gh attestation verify cryptoflex-0.5.5-py3-none-any.whl --repo keerthivasan-sankar/crypto_flex
+```
+
+See [Software Bill of Materials (SBOM)](docs/SBOM.md#release-assets-and-provenance-verification-v055) for the pinned-policy verification command and full release asset list.
 
 ---
 
