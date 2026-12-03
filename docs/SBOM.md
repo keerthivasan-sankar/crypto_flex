@@ -1,7 +1,7 @@
 # Software Bill of Materials (SBOM) Specification
 
 **Project:** `cryptoflex`
-**Version:** 0.5.5 (Release Candidate)
+**Version:** 0.5.5
 **Standard:** CycloneDX 1.5 (JSON format)
 **Schema Definition:** [`scripts/bom-1.5.schema.json`](../scripts/bom-1.5.schema.json)
 
@@ -109,30 +109,31 @@ In the GitHub Actions release workflow (`.github/workflows/build-wheels.yml`):
 
 ---
 
-## 5. Historical Candidate Build Evidence (Commit `f4bc71d2`, Run `45432803464`)
+## 5. Release Build Evidence (`v0.5.5`, Commit `2c0a3f2f`, Run `46669734062`)
 
-The v0.5.5 supply-chain pipeline was validated in an earlier GitHub Actions candidate run:
+The v0.5.5 supply-chain pipeline executed on the tagged release commit:
 
 - **Workflow:** Build Package (`.github/workflows/build-wheels.yml`)
-- **Run ID:** `45432803464`
-- **Branch:** `main`
-- **Candidate Commit SHA:** `f4bc71d2a55f6037585c19887901bff24653d760`
-- **Event:** `workflow_dispatch`
-- **Execution Outcome:** SUCCESS (all steps passed)
+- **Run ID:** `46669734062`
+- **Tag:** `v0.5.5` (annotated)
+- **Commit SHA:** `2c0a3f2f75b8b785837abad2c09dae0e146a2101`
+- **Event:** `push` (`refs/tags/v0.5.5`)
+- **Execution Outcome:** SUCCESS (all steps passed, including provenance attestation)
 
-### Historical Candidate Artifact Hashes
 > [!NOTE]
-> The Build Package workflow (`.github/workflows/build-wheels.yml`) supports both `v*` tag pushes and manual `workflow_dispatch` triggers. The cryptographic hashes below are **historical candidate-build audit references** from a manually dispatched `workflow_dispatch` run (Run `45432803464` at commit `f4bc71d2a55f6037585c19887901bff24653d760`). They are distinct from final-main local validation builds (such as commit `8d6dd3344428af8f784a70dfbddb884b7e50988e`) and are **not** explicitly authorized tag-based release artifacts or published release assets.
+> An earlier **pre-tag candidate** `workflow_dispatch` run (Run `45432803464` on `main` at commit `f4bc71d2a55f6037585c19887901bff24653d760`) validated the pipeline prior to PR #21 and tag `v0.5.5`, and is superseded by Run `46669734062`.
+
+### Release Artifact Checksums (`v0.5.5`)
 
 | Artifact File | Description | SHA-256 Checksum |
 | :--- | :--- | :--- |
-| `cryptoflex-0.5.5-py3-none-any.whl` | Pure-Python universal wheel | `ead679dfbdb529f4f63b5620c58c43afd0581398c9190a2339d8678403b6f5fe` |
-| `cryptoflex-0.5.5.tar.gz` | Source distribution (sdist) | `53624d33a671e8499e211e042a8a4505337d15a49dd45c022cdbb7c33881cd19` |
-| `dist/SBOM.json` | CycloneDX 1.5 Base Runtime SBOM | `78222038bfe31f944942fb6652444d0c3b0a58fbb76353a5814e9d8e041ff52f` |
-| `dist/SBOM-pqc.json` | CycloneDX 1.5 PQC Runtime SBOM | `c86db632b1ff170e36b2ff723b551bca329c0a518799e0ace8fc481c314d629f` |
-| `dist/metadata.json` | Build metadata manifest | `d402d91120b48f7c06b9e4aeea1a44805418569cc987eb65cd889f8eaa8092b5` |
-| `dist/SHA256SUMS.txt` | Checksum manifest of all dist files | `6f687bca84348cef4635b475681eb7095b00a3866305f035b393c58fb2226d04` |
-| Provenance Attestation | GitHub Actions SLSA Provenance | Created via `actions/attest-build-provenance` |
+| `cryptoflex-0.5.5-py3-none-any.whl` | Pure-Python universal wheel | `d05c0e10583b260394bf7c4c784c338844510f01a01a7f61384b13bc35deda62` |
+| `cryptoflex-0.5.5.tar.gz` | Source distribution (sdist) | `36233e09a1639af8be79e3704ee11caf8e9d3d185dc04ad8f029458cfe99596f` |
+| `SBOM.json` | CycloneDX 1.5 Base Runtime SBOM | `78222038bfe31f944942fb6652444d0c3b0a58fbb76353a5814e9d8e041ff52f` |
+| `SBOM-pqc.json` | CycloneDX 1.5 PQC Runtime SBOM | `c86db632b1ff170e36b2ff723b551bca329c0a518799e0ace8fc481c314d629f` |
+| `metadata.json` | Build metadata manifest | `679a5f3c464ba8bec768eb29b59ce668896be229ae225668e9635c8eaa35ee07` |
+| `SHA256SUMS.txt` | Checksum manifest of all dist files | `bd70d569427c2542f21da7523085b9365145aaf06957722b7e08ddf268446be1` |
+| Provenance Attestation | GitHub Actions SLSA Provenance | Attested via `actions/attest-build-provenance` on `refs/tags/v*` |
 
 ---
 
@@ -146,3 +147,25 @@ The v0.5.5 supply-chain pipeline was validated in an earlier GitHub Actions cand
 | **AEAD** | AES-256-GCM | Encrypts and authenticates file payloads and headers |
 | **KDF (Keystore)** | Argon2id (m=32MB, t=3, p=1) / Scrypt | Password derivation for at-rest keystore wrapping |
 | **PRNG** | `os.urandom()` | Cryptographic nonce and ephemeral key entropy |
+
+---
+
+## Release assets and provenance verification (v0.5.5)
+
+Release assets uploaded to the GitHub Release: `cryptoflex-0.5.5-py3-none-any.whl`, `cryptoflex-0.5.5.tar.gz`, `SBOM.json`, `SBOM-pqc.json`, `metadata.json` and `SHA256SUMS.txt` (which lists the SHA256 of the other five). GitHub's auto-generated "Source code" archives are not build output and are not covered by the attestation.
+
+The wheel and sdist (`./dist/*`) are attested with SLSA build provenance. The attest step runs only on pushes of tags whose name starts with `v` (`if: startsWith(github.ref, 'refs/tags/v')`). Manual `workflow_dispatch` builds produce artifacts without attestation, and tags that do not start with `v` also skip it.
+
+Verify a downloaded file:
+
+```bash
+gh attestation verify cryptoflex-0.5.5-py3-none-any.whl --repo keerthivasan-sankar/crypto_flex
+```
+
+Stricter check pinned to the workflow, tag and commit:
+
+```bash
+gh attestation verify cryptoflex-0.5.5-py3-none-any.whl --repo keerthivasan-sankar/crypto_flex --signer-workflow keerthivasan-sankar/crypto_flex/.github/workflows/build-wheels.yml --source-ref refs/tags/v0.5.5 --source-digest 2c0a3f2f75b8b785837abad2c09dae0e146a2101
+```
+
+An attestation shows where and how an artifact was built. It does not show that the code is free of defects.

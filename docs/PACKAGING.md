@@ -36,7 +36,7 @@ python -m build --sdist --wheel --outdir dist/
 *   **Reproducibility Verification:** Automated double-build reproducibility checking via `scripts/verify_reproducibility.py`. Release builds are verified within the controlled GitHub Actions build environment using the pinned build toolchain (`pip==26.2.1`, `setuptools==84.0.0`, `wheel==0.48.0`, `build==1.6.0`) and fresh isolated build environments. The release hard gate verifies deterministic wheel output within the controlled build procedure, deterministic raw sdist output within the controlled build procedure, and parity between the verifier rebuild and the release-run reference artifacts. This verification reflects controlled pipeline determinism and does not constitute independent multi-machine reproduction, an independent cryptographic audit, or a formal supply-chain security certification.
 *   **SHA-256 Checksum Manifests:** `SHA256SUMS.txt` is generated in `dist/` covering all distribution artifacts, release metadata, and both runtime SBOMs.
 *   **Software Bill of Materials (SBOM):** Release CI (`.github/workflows/build-wheels.yml`) generates authoritative **CycloneDX 1.5 JSON Runtime SBOMs** for both classical (`dist/SBOM.json`) and PQC-enabled (`dist/SBOM-pqc.json`) runtime environments. The SBOMs are generated from clean environments installing the built wheel, normalized with `scripts/normalize_sbom.py` (removing bootstrap installer packages and establishing explicit leaf dependencies), and strictly validated with `scripts/verify_sbom.py` (verifying schema conformance, graph completeness, root reachability, and two-way runtime inventory reconciliation). For details, see [docs/SBOM.md](SBOM.md).
-*   **Build Provenance Attestation:** Automated GitHub Actions build provenance attestation via `actions/attest-build-provenance` covering all artifacts in `./dist/*`.
+*   **Build Provenance Attestation:** Automated GitHub Actions build provenance attestation via `actions/attest-build-provenance` covering all artifacts in `./dist/*` (including wheel and sdist), gated on `v*` tag pushes (`if: startsWith(github.ref, 'refs/tags/v')`).
 
 ### 2.2 Future / Planned Enhancements
 *   **Platform-Specific Native Bundles:** If enterprise demand requires it, future releases may explore distributing self-contained binary wheels embedding pre-compiled `liboqs` shared objects (using `cibuildwheel`).
@@ -180,20 +180,19 @@ When collecting or submitting independent reproduction evidence, the following f
 
 ---
 
-## 4. CryptoFlex v0.5.5 Historical Candidate Build Evidence (Run 45432803464)
+## 4. CryptoFlex v0.5.5 Release Build Evidence (Run 46669734062)
 
-The following section preserves the historical candidate build outputs from an earlier GitHub Actions release CI run on `main`.
+The following section records the tagged `v0.5.5` release build outputs from GitHub Actions release CI.
 
 > [!IMPORTANT]
-> **Historical Candidate Build Status (Commit `f4bc71d2a55f6037585c19887901bff24653d760`, Run `45432803464`)**
-> The Build Package workflow (`.github/workflows/build-wheels.yml`) supports both `push` on `v*` release tags and manual `workflow_dispatch` triggers. The artifacts and hashes below are **historical candidate-build evidence** from a manually dispatched `workflow_dispatch` run (Run `45432803464` at commit `f4bc71d2a55f6037585c19887901bff24653d760`). They are **not** the hashes of final-main local validation builds (such as commit `8d6dd3344428af8f784a70dfbddb884b7e50988e`), and they do **not** constitute an explicitly authorized tag-based release, published GitHub Release, or PyPI publication. Independent multi-machine reproduction has not yet been conducted for v0.5.5.
+> **Release Build Status (Tag `v0.5.5`, Commit `2c0a3f2f75b8b785837abad2c09dae0e146a2101`, Run `46669734062`)**
+> The Build Package workflow (`.github/workflows/build-wheels.yml`) supports both `push` on `v*` release tags and manual `workflow_dispatch` triggers. Provenance attestation (`actions/attest-build-provenance`) runs **only** on pushes of tags starting with `v` (`if: startsWith(github.ref, 'refs/tags/v')`); manual `workflow_dispatch` runs build and upload artifacts without attestation. An earlier pre-tag candidate `workflow_dispatch` run (Run `45432803464` at commit `f4bc71d2a55f6037585c19887901bff24653d760`) is superseded by this tagged release. Independent multi-machine reproduction has not yet been conducted for v0.5.5.
 
-### 4.1 Candidate Build Parameters
+### 4.1 Release Build Parameters
 * **Workflow:** Build Package (`.github/workflows/build-wheels.yml`)
-* **Run ID:** `45432803464`
-* **Trigger:** `workflow_dispatch`
-* **Branch:** `main`
-* **Candidate Commit SHA:** `f4bc71d2a55f6037585c19887901bff24653d760`
+* **Run ID:** `46669734062`
+* **Trigger:** `push` (`refs/tags/v0.5.5`)
+* **Commit SHA:** `2c0a3f2f75b8b785837abad2c09dae0e146a2101`
 * **Environment:** Ubuntu 24.04 (`ubuntu-24.04`), Python 3.11 (`actions/setup-python@v5`)
 * **Pinned Toolchain:**
   * `pip==26.2.1`
@@ -203,15 +202,15 @@ The following section preserves the historical candidate build outputs from an e
   * `cyclonedx-bom==4.1.2`
   * `jsonschema==4.23.0`
 
-### 4.2 Candidate Artifact Hashes & Checksums
-All files generated into `./dist/` were verified by `scripts/verify_reproducibility.py` and `scripts/verify_sbom.py`, checksummed in `dist/SHA256SUMS.txt`, uploaded as `python-package-distributions`, and attested via GitHub Actions provenance:
+### 4.2 Release Artifact Hashes & Checksums
+All files generated into `./dist/` were verified by `scripts/verify_reproducibility.py` and `scripts/verify_sbom.py`, checksummed in `dist/SHA256SUMS.txt`, uploaded as `python-package-distributions`, published as release assets, and attested via GitHub Actions provenance:
 
 | Artifact File | Description | SHA-256 Checksum |
 | :--- | :--- | :--- |
-| `cryptoflex-0.5.5-py3-none-any.whl` | Universal pure-Python wheel | `ead679dfbdb529f4f63b5620c58c43afd0581398c9190a2339d8678403b6f5fe` |
-| `cryptoflex-0.5.5.tar.gz` | Source distribution (sdist) | `53624d33a671e8499e211e042a8a4505337d15a49dd45c022cdbb7c33881cd19` |
-| `dist/SBOM.json` | CycloneDX 1.5 Base Runtime SBOM | `78222038bfe31f944942fb6652444d0c3b0a58fbb76353a5814e9d8e041ff52f` |
-| `dist/SBOM-pqc.json` | CycloneDX 1.5 PQC Runtime SBOM | `c86db632b1ff170e36b2ff723b551bca329c0a518799e0ace8fc481c314d629f` |
-| `dist/metadata.json` | Release metadata manifest | `d402d91120b48f7c06b9e4aeea1a44805418569cc987eb65cd889f8eaa8092b5` |
-| `dist/SHA256SUMS.txt` | Checksum manifest of all dist files | `6f687bca84348cef4635b475681eb7095b00a3866305f035b393c58fb2226d04` |
-| Provenance Attestation | SLSA build provenance | Attested via `actions/attest-build-provenance` on `./dist/*` |
+| `cryptoflex-0.5.5-py3-none-any.whl` | Universal pure-Python wheel | `d05c0e10583b260394bf7c4c784c338844510f01a01a7f61384b13bc35deda62` |
+| `cryptoflex-0.5.5.tar.gz` | Source distribution (sdist) | `36233e09a1639af8be79e3704ee11caf8e9d3d185dc04ad8f029458cfe99596f` |
+| `SBOM.json` | CycloneDX 1.5 Base Runtime SBOM | `78222038bfe31f944942fb6652444d0c3b0a58fbb76353a5814e9d8e041ff52f` |
+| `SBOM-pqc.json` | CycloneDX 1.5 PQC Runtime SBOM | `c86db632b1ff170e36b2ff723b551bca329c0a518799e0ace8fc481c314d629f` |
+| `metadata.json` | Release metadata manifest | `679a5f3c464ba8bec768eb29b59ce668896be229ae225668e9635c8eaa35ee07` |
+| `SHA256SUMS.txt` | Checksum manifest of all dist files | `bd70d569427c2542f21da7523085b9365145aaf06957722b7e08ddf268446be1` |
+| Provenance Attestation | SLSA build provenance | Attested via `actions/attest-build-provenance` on `./dist/*` (`refs/tags/v*` only) |

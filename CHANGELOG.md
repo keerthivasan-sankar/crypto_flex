@@ -12,7 +12,7 @@ numbers** that don't necessarily move together:
   change for anyone with existing encrypted files and will always be
   called out explicitly here.
 
-## [0.5.5] - Release Candidate
+## [0.5.5] - 2026-12-02
 
 ### Supply Chain & SBOM Hardening
 - **CycloneDX 1.5 Runtime SBOM Generation**: Implemented separate generation of Base Runtime (`dist/SBOM.json`) and PQC Runtime (`dist/SBOM-pqc.json`) SBOMs in release CI (`.github/workflows/build-wheels.yml`), using clean isolated virtual environments (`.sbom_runtime` and `.sbom_pqc`) that install the built pure-Python wheel (`cryptoflex-0.5.5-py3-none-any.whl`).
@@ -39,8 +39,9 @@ numbers** that don't necessarily move together:
 ### Build & Packaging Integrity
 - **Reproducibility Verification Hard Gate**: Verified byte-for-byte reproducibility of wheel and sdist outputs via `scripts/verify_reproducibility.py` within the controlled release pipeline.
 - **Release Metadata**: Automated generation of `dist/metadata.json` binding commit SHA, commit timestamp (`SOURCE_DATE_EPOCH`), toolchain versions, and artifact hashes.
-- **Reproducibility Tooling & Diagnostics**: Updated `scripts/reproduce_release.py` with Windows certificate-bundle troubleshooting notes, URL/redirect validation, and packaging diagnostics.
-- **Candidate Build Validation**: Verified candidate build on `main` at commit `f4bc71d2a55f6037585c19887901bff24653d760` (Build Package run `45432803464`). Candidate artifacts generated and attested; not yet tagged or published as a final release.
+- **Reproducibility Tooling & Diagnostics**: Updated `scripts/reproduce_release.py` with Windows CryptoAPI CA-bundle helper (`ensure_windows_system_ca_bundle()`) and packaging diagnostics; URL/redirect validation lives in `.github/workflows/verify-reproducibility.yml`.
+- **Pre-tag Candidate Validation**: Verified candidate build on `main` at commit `f4bc71d2a55f6037585c19887901bff24653d760` (Build Package run `45432803464`). Candidate artifacts generated and attested. Superseded by the tagged release below.
+- **Release Validation**: Tag `v0.5.5` (annotated) points at merge commit `2c0a3f2f75b8b785837abad2c09dae0e146a2101` (PR #21: gated provenance attestation to tag pushes, added `jsonschema==4.23.0` to the dev extra, and made one SBOM-verifier test assert its error text). Build Package run `46669734062` (push on `v0.5.5`) produced the attested wheel and sdist. Wheel SHA256 `d05c0e10583b260394bf7c4c784c338844510f01a01a7f61384b13bc35deda62`; sdist SHA256 `36233e09a1639af8be79e3704ee11caf8e9d3d185dc04ad8f029458cfe99596f`. CI on the release commit: `tests` 5/5 jobs passed (Python 3.10-3.12: 269 passed, 22 skipped; with real PQC: 287 passed, 4 skipped; reproducibility passed), plus Windows CA Bundle Validation, Dependency Graph and both Build Package runs. Local run without liboqs: 273 passed, 18 skipped.
 
 ## [0.5.4] - September 2026
 
