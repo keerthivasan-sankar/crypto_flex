@@ -17,6 +17,7 @@ from cryptoflex.streaming import (
     encrypt_stream,
     migrate_stream,
     _derive_chunk_nonce,
+    _write_all,
 )
 
 
@@ -508,3 +509,169 @@ def test_cli_atomic_encrypt_creates_output_on_success(tmp_path):
     dec_out = io.BytesIO()
     decrypt_stream(keyset.private_handles, io.BytesIO(dest.read_bytes()), dec_out)
     assert dec_out.getvalue() == plaintext
+
+
+# ============================================================================
+# Migration short-write regression tests
+# ============================================================================
+
+class _ShortWriteSink:
+    """Binary sink that simulates partial, zero, and invalid writes."""
+
+    def __init__(self, max_bytes=None, zero_on_call=None,
+                 none_on_call=None, overreport_on_call=None):
+        self.buffer = io.BytesIO()
+        self.max_bytes = max_bytes
+        self.zero_on_call = zero_on_call
+        self.none_on_call = none_on_call
+        self.overreport_on_call = overreport_on_call
+        self.calls = 0
+
+    def write(self, data):
+        self.calls += 1
+
+        if self.calls == self.zero_on_call:
+            return 0
+
+        if self.calls == self.none_on_call:
+            return None
+
+        if self.calls == self.overreport_on_call:
+            return len(data) + 1
+
+        raw = bytes(data)
+        accepted = raw if self.max_bytes is None else raw[:self.max_bytes]
+        self.buffer.write(accepted)
+        return len(accepted)
+
+    def getvalue(self):
+        return self.buffer.getvalue()
+
+
+def _make_migration_fixture():
+    old_keys = _make_keyset()
+    new_keys = _make_keyset()
+    plaintext = b"Migration short-write regression " * 100
+
+    source = io.BytesIO(
+        _encrypt_test_stream(old_keys, plaintext, chunk_size=1024)
+    )
+
+    return old_keys, new_keys, plaintext, source
+
+
+def test_migrate_stream_completes_legitimate_partial_writes():
+    old_keys, new_keys, plaintext, source = _make_migration_fixture()
+
+    # Each write accepts at most 7 bytes. Migration must retry until complete.
+    destination = _ShortWriteSink(max_bytes=7)
+
+    migrate_stream(
+        old_keys.private_handles,
+        source,
+        destination,
+        new_keys.public_bundle,
+    )
+
+    recovered = io.BytesIO()
+    decrypt_stream(
+        new_keys.private_handles,
+        io.BytesIO(destination.getvalue()),
+        recovered,
+    )
+
+    assert recovered.getvalue() == plaintext
+    assert destination.calls > 13
+
+
+@pytest.mark.parametrize("failure_call", [1, 2, 4, 13, 14, 16])
+def test_migrate_stream_rejects_zero_byte_writes(failure_call):
+    old_keys, new_keys, _, source = _make_migration_fixture()
+
+    destination = _ShortWriteSink(zero_on_call=failure_call)
+
+    with pytest.raises(DecryptionError):
+        migrate_stream(
+            old_keys.private_handles,
+            source,
+            destination,
+            new_keys.public_bundle,
+        )
+
+    recovered = io.BytesIO()
+
+    with pytest.raises(DecryptionError):
+        decrypt_stream(
+            new_keys.private_handles,
+            io.BytesIO(destination.getvalue()),
+            recovered,
+        )
+
+
+@pytest.mark.parametrize(
+    "failure_option",
+    [
+        {"none_on_call": 1},
+        {"overreport_on_call": 1},
+    ],
+)
+def test_migrate_stream_rejects_invalid_write_counts(failure_option):
+    old_keys, new_keys, plaintext, source = _make_migration_fixture()
+
+    destination = _ShortWriteSink(**failure_option)
+
+    with pytest.raises(DecryptionError):
+        migrate_stream(
+            old_keys.private_handles,
+            source,
+            destination,
+            new_keys.public_bundle,
+        )
+
+
+@pytest.mark.parametrize(
+    "failure_option",
+    [
+        {"zero_on_call": 1},
+        {"none_on_call": 1},
+        {"overreport_on_call": 1},
+    ],
+)
+def test_write_all_rejects_invalid_writer_results(failure_option):
+    destination = _ShortWriteSink(**failure_option)
+
+    with pytest.raises(OSError):
+        _write_all(destination, b"test payload")
+
+
+@pytest.mark.parametrize("suffix", [b"\x00", None])
+def test_migrate_stream_does_not_emit_final_for_trailing_source_data(suffix):
+    old_keys, new_keys, plaintext, source = _make_migration_fixture()
+
+    valid_source = source.getvalue()
+
+    if suffix is None:
+        final_frame = valid_source[-21:]
+        malformed_source = valid_source + final_frame
+    else:
+        malformed_source = valid_source + suffix
+
+    destination = io.BytesIO()
+
+    with pytest.raises(DecryptionError):
+        migrate_stream(
+            old_keys.private_handles,
+            io.BytesIO(malformed_source),
+            destination,
+            new_keys.public_bundle,
+        )
+
+    # The destination must not contain a complete authenticated stream.
+    recovered = io.BytesIO()
+
+    with pytest.raises(DecryptionError):
+        decrypt_stream(
+            new_keys.private_handles,
+            io.BytesIO(destination.getvalue()),
+            recovered,
+        )

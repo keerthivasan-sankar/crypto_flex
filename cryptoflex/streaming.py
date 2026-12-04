@@ -161,6 +161,31 @@ _AAD_TAG_DATA = b"DATA"
 _AAD_TAG_FINAL = b"FINAL"
 
 
+def _write_all(output_stream: BinaryIO, data: bytes) -> None:
+    """Write all bytes, handling legitimate partial writes.
+
+    Raises OSError if the writer makes no progress or reports an invalid
+    number of bytes written.
+    """
+    view = memoryview(data)
+    offset = 0
+
+    while offset < len(view):
+        remaining = len(view) - offset
+        written = output_stream.write(view[offset:])
+
+        if type(written) is not int:
+            raise OSError("output stream returned an invalid write count")
+
+        if written <= 0:
+            raise OSError("output stream made no progress during write")
+
+        if written > remaining:
+            raise OSError("output stream reported writing more bytes than supplied")
+
+        offset += written
+
+
 def _derive_chunk_nonce(base_nonce: bytes, sequence_number: int) -> bytes:
     """Create a 12-byte per-chunk nonce by taking the first 8 bytes of the
     base nonce and appending the 4-byte big-endian sequence number."""
@@ -488,10 +513,10 @@ def migrate_stream(
     new_root_key_buf = bytearray(new_derived.root_key)
     del new_derived
 
-    # Write new header to output stream
-    output_stream.write(new_header_bytes)
-
     try:
+        # Write the new header; reject incomplete destination writes.
+        _write_all(output_stream, new_header_bytes)
+
         old_aesgcm = AESGCM(bytes(old_root_key_buf))
         new_aesgcm = AESGCM(bytes(new_root_key_buf))
         reader = _StreamReader(unconsumed_initial, input_stream)
@@ -545,9 +570,9 @@ def migrate_stream(
                     new_aad = _derive_chunk_aad(new_header_bytes, new_sequence_number, _AAD_TAG_DATA)
                     new_ct_with_tag = new_aesgcm.encrypt(new_nonce, bytes(chunk_pt_buf), new_aad)
 
-                    output_stream.write(struct.pack("B", FRAME_TYPE_DATA))
-                    output_stream.write(struct.pack(">I", len(new_ct_with_tag)))
-                    output_stream.write(new_ct_with_tag)
+                    _write_all(output_stream, struct.pack("B", FRAME_TYPE_DATA))
+                    _write_all(output_stream, struct.pack(">I", len(new_ct_with_tag)))
+                    _write_all(output_stream, new_ct_with_tag)
                 finally:
                     from .utils import zeroize
                     zeroize(chunk_pt_buf)
@@ -574,18 +599,18 @@ def migrate_stream(
                 old_aesgcm.decrypt(final_nonce, final_ct, final_aad)
                 received_final = True
 
+                # Reject trailing source data before emitting destination FINAL.
+                if reader.has_remaining():
+                    raise DecryptionError("decryption failed: trailing data after FINAL frame")
+
                 # Write new FINAL frame
                 new_final_nonce = _derive_chunk_nonce(new_base_nonce, new_sequence_number)
                 new_final_aad = _derive_chunk_aad(new_header_bytes, new_sequence_number, _AAD_TAG_FINAL)
                 new_final_ct = new_aesgcm.encrypt(new_final_nonce, b"", new_final_aad)
 
-                output_stream.write(struct.pack("B", FRAME_TYPE_FINAL))
-                output_stream.write(struct.pack(">I", len(new_final_ct)))
-                output_stream.write(new_final_ct)
-
-                # Check for trailing data
-                if reader.has_remaining():
-                    raise DecryptionError("decryption failed: trailing data after FINAL frame")
+                _write_all(output_stream, struct.pack("B", FRAME_TYPE_FINAL))
+                _write_all(output_stream, struct.pack(">I", len(new_final_ct)))
+                _write_all(output_stream, new_final_ct)
 
                 break
             else:
