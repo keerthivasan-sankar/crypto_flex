@@ -207,15 +207,19 @@ python verify_local.py
 
 ### Validation Results
 
-CryptoFlex includes automated tests covering cryptographic operations, policy enforcement, header validation, keystore handling, streaming integrity, adversarial cases, and integration behavior. The following visualization is a **historical v0.5.4 snapshot** (2026-10-04) reflecting locally executed validation results for that release, not v0.5.5 CI or local validation counts.
+CryptoFlex includes automated tests covering cryptographic operations, policy enforcement, header validation, keystore handling, streaming integrity, adversarial cases, SBOM verification, and integration behavior:
+
+- **Local native-PQC full suite (Python 3.11, native `liboqs` available):** **305 passed, 2 warnings, 0 failed** (executed locally on 2026-12-04; this is a local validation count, not a GitHub Actions CI count).
+- **PR #24 GitHub Actions checks:** all 6 checks passed (`reproducibility`, `test (3.10)`, `test (3.11)`, `test (3.12)`, `test-with-real-pqc`, and `validate-windows`).
+- **Post-merge `main` CI (`fb76ebd`):** `tests` (run `47382934135`) and `Windows CA Bundle Validation` (run `47382934003`) both succeeded.
 
 <p align="center">
-  <img src="docs/results/validation-results.svg" alt="Historical v0.5.4 CryptoFlex Test and Verification Results (2026-10-04)" width="720">
+  <img src="docs/results/validation-results.svg" alt="CryptoFlex v0.5.5 Local Native-PQC Validation Results (305 passed, 2 warnings, 2026-12-04)" width="720">
   <br>
-  <em>Historical snapshot: v0.5.4 local validation results (2026-10-04).</em>
+  <em>Local native-PQC validation results for CryptoFlex v0.5.5 (2026-12-04): 305 passed, 2 warnings (Python 3.11 with native liboqs; not GitHub Actions CI). Historical v0.5.4 local snapshot (2026-10-04): 198/198 passed.</em>
 </p>
 
-> Test results indicate implementation behavior under the tested cases; they do not constitute a cryptographic security proof or independent security audit.
+> Test results indicate implementation behavior under the tested cases; they do not constitute a cryptographic security proof, independent security audit, or independent multi-machine reproduction.
 
 To regenerate this graph from the actual test suite:
 
