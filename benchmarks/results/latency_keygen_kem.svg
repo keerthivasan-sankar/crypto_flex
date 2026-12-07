@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="440" viewBox="0 0 820 440">
+  <rect width="820" height="440" rx="12" fill="#0d1117"/>
+  <text x="410" y="34" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#e6edf3">CryptoFlex v0.5.5 — Keygen &amp; KEM Latency (Median ms)</text>
+  <text x="410" y="56" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#8b949e">Python 3.11.0 · Windows AMD64 · Native PQC: True</text>
+  <rect x="195" y="76" width="12" height="12" rx="2" fill="#58a6ff"/>
+  <text x="213" y="86" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#e6edf3">Keygen</text>
+  <rect x="360" y="76" width="12" height="12" rx="2" fill="#3fb950"/>
+  <text x="378" y="86" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#e6edf3">Encapsulate / Derive</text>
+  <rect x="525" y="76" width="12" height="12" rx="2" fill="#d29922"/>
+  <text x="543" y="86" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#e6edf3">Decapsulate / Recover</text>
+  <text x="183" y="135" text-anchor="end" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#e6edf3">X25519 (primitive)</text>
+  <rect x="195" y="115" width="535" height="10" rx="2" fill="#161b22"/>
+  <rect x="195" y="115" width="36" height="10" rx="2" fill="#58a6ff"/>
+  <text x="738" y="124" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10" fill="#8b949e">0.056 ms</text>
+  <rect x="195" y="128" width="535" height="10" rx="2" fill="#161b22"/>
+  <rect x="195" y="128" width="73" height="10" rx="2" fill="#3fb950"/>
+  <text x="738" y="137" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10" fill="#8b949e">0.112 ms</text>
+  <rect x="195" y="141" width="535" height="10" rx="2" fill="#161b22"/>
+  <rect x="195" y="141" width="35" height="10" rx="2" fill="#d29922"/>
+  <text x="738" y="150" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10" fill="#8b949e">0.054 ms</text>
+  <text x="183" y="179" text-anchor="end" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#e6edf3">ML-KEM-768 (primitive)</text>
+  <rect x="195" y="159" width="535" height="10" rx="2" fill="#161b22"/>
+  <rect x="195" y="159" width="239" height="10" rx="2" fill="#58a6ff"/>
+  <text x="738" y="168" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10" fill="#8b949e">0.366 ms</text>
+  <rect x="195" y="172" width="535" height="10" rx="2" fill="#161b22"/>
+  <rect x="195" y="172" width="291" height="10" rx="2" fill="#3fb950"/>
+  <text x="738" y="181" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10" fill="#8b949e">0.446 ms</text>
+  <rect x="195" y="185" width="535" height="10" rx="2" fill="#161b22"/>
+  <rect x="195" y="185" width="333" height="10" rx="2" fill="#d29922"/>
+  <text x="738" y="194" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10" fill="#8b949e">0.509 ms</text>
+  <text x="183" y="223" text-anchor="end" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#e6edf3">ML-KEM-1024 (primitive)</text>
+  <rect x="195" y="203" width="535" height="10" rx="2" fill="#161b22"/>
+  <rect x="195" y="203" width="385" height="10" rx="2" fill="#58a6ff"/>
+  <text x="738" y="212" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10" fill="#8b949e">0.588 ms</text>
+  <rect x="195" y="216" width="535" height="10" rx="2" fill="#161b22"/>
+  <rect x="195" y="216" width="434" height="10" rx="2" fill="#3fb950"/>
+  <text x="738" y="225" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10" fill="#8b949e">0.664 ms</text>
+  <rect x="195" y="229" width="535" height="10" rx="2" fill="#161b22"/>
+  <rect x="195" y="229" width="505" height="10" rx="2" fill="#d29922"/>
+  <text x="738" y="238" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10" fill="#8b949e">0.773 ms</text>
+  <text x="183" y="267" text-anchor="end" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#e6edf3">classical_only (profile)</text>
+  <rect x="195" y="247" width="535" height="10" rx="2" fill="#161b22"/>
+  <rect x="195" y="247" width="42" height="10" rx="2" fill="#58a6ff"/>
+  <text x="738" y="256" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10" fill="#8b949e">0.065 ms</text>
+  <rect x="195" y="260" width="535" height="10" rx="2" fill="#161b22"/>
+  <rect x="195" y="260" width="91" height="10" rx="2" fill="#3fb950"/>
+  <text x="738" y="269" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10" fill="#8b949e">0.140 ms</text>
+  <rect x="195" y="273" width="535" height="10" rx="2" fill="#161b22"/>
+  <rect x="195" y="273" width="48" height="10" rx="2" fill="#d29922"/>
+  <text x="738" y="282" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10" fill="#8b949e">0.074 ms</text>
+  <text x="183" y="311" text-anchor="end" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#e6edf3">hybrid_standard (profile)</text>
+  <rect x="195" y="291" width="535" height="10" rx="2" fill="#161b22"/>
+  <rect x="195" y="291" width="289" height="10" rx="2" fill="#58a6ff"/>
+  <text x="738" y="300" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10" fill="#8b949e">0.442 ms</text>
+  <rect x="195" y="304" width="535" height="10" rx="2" fill="#161b22"/>
+  <rect x="195" y="304" width="395" height="10" rx="2" fill="#3fb950"/>
+  <text x="738" y="313" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10" fill="#8b949e">0.604 ms</text>
+  <rect x="195" y="317" width="535" height="10" rx="2" fill="#161b22"/>
+  <rect x="195" y="317" width="390" height="10" rx="2" fill="#d29922"/>
+  <text x="738" y="326" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10" fill="#8b949e">0.597 ms</text>
+  <text x="183" y="355" text-anchor="end" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#e6edf3">hybrid_high (profile)</text>
+  <rect x="195" y="335" width="535" height="10" rx="2" fill="#161b22"/>
+  <rect x="195" y="335" width="396" height="10" rx="2" fill="#58a6ff"/>
+  <text x="738" y="344" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10" fill="#8b949e">0.605 ms</text>
+  <rect x="195" y="348" width="535" height="10" rx="2" fill="#161b22"/>
+  <rect x="195" y="348" width="496" height="10" rx="2" fill="#3fb950"/>
+  <text x="738" y="357" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10" fill="#8b949e">0.758 ms</text>
+  <rect x="195" y="361" width="535" height="10" rx="2" fill="#161b22"/>
+  <rect x="195" y="361" width="535" height="10" rx="2" fill="#d29922"/>
+  <text x="738" y="370" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10" fill="#8b949e">0.817 ms</text>
+  <line x1="32" y1="396" x2="788" y2="396" stroke="#30363d" stroke-width="1"/>
+  <text x="410" y="410" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10" fill="#6e7681">Local benchmark on Windows-10-10.0.26300-SP0 (lower is faster). Do not compare across unlike hardware.</text>
+</svg>

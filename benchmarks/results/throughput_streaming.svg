@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="622" viewBox="0 0 860 622">
+  <rect width="860" height="622" rx="12" fill="#0d1117"/>
+  <text x="430" y="34" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#e6edf3">CryptoFlex v0.5.5 — Streaming AEAD Encrypt &amp; Decrypt Median Throughput (MiB/s)</text>
+  <text x="430" y="56" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#8b949e">Python 3.11.0 · Windows AMD64 · io.BytesIO (64 KB chunks) · X-axis: MiB/s (median)</text>
+  <rect x="125" y="76" width="12" height="12" rx="2" fill="#58a6ff"/>
+  <text x="143" y="86" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#e6edf3">classical_only</text>
+  <rect x="280" y="76" width="12" height="12" rx="2" fill="#3fb950"/>
+  <text x="298" y="86" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#e6edf3">hybrid_standard</text>
+  <rect x="435" y="76" width="12" height="12" rx="2" fill="#a371f7"/>
+  <text x="453" y="86" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#e6edf3">hybrid_high</text>
+  <text x="600" y="86" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#8b949e">Solid = encrypt_stream · Faded = decrypt_stream</text>
+  <text x="130" y="110" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10" fill="#8b949e">Payload Size</text>
+  <text x="430" y="110" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10" fill="#8b949e">Median Throughput (MiB/s)</text>
+  <text x="118" y="170" text-anchor="end" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#e6edf3">1KB</text>
+  <rect x="130" y="128" width="600" height="10" rx="2" fill="#161b22"/>
+  <rect x="130" y="128" width="6" height="10" rx="2" fill="#58a6ff" fill-opacity="1.0"/>
+  <text x="738" y="137" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="9" fill="#8b949e">encrypt: 6.6 MiB/s</text>
+  <rect x="130" y="140" width="600" height="10" rx="2" fill="#161b22"/>
+  <rect x="130" y="140" width="9" height="10" rx="2" fill="#58a6ff" fill-opacity="0.55"/>
+  <text x="738" y="149" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="9" fill="#8b949e">decrypt: 10.3 MiB/s</text>
+  <rect x="130" y="152" width="600" height="10" rx="2" fill="#161b22"/>
+  <rect x="130" y="152" width="2" height="10" rx="2" fill="#3fb950" fill-opacity="1.0"/>
+  <text x="738" y="161" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="9" fill="#8b949e">encrypt: 1.5 MiB/s</text>
+  <rect x="130" y="164" width="600" height="10" rx="2" fill="#161b22"/>
+  <rect x="130" y="164" width="2" height="10" rx="2" fill="#3fb950" fill-opacity="0.55"/>
+  <text x="738" y="173" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="9" fill="#8b949e">decrypt: 1.5 MiB/s</text>
+  <rect x="130" y="176" width="600" height="10" rx="2" fill="#161b22"/>
+  <rect x="130" y="176" width="2" height="10" rx="2" fill="#a371f7" fill-opacity="1.0"/>
+  <text x="738" y="185" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="9" fill="#8b949e">encrypt: 1.2 MiB/s</text>
+  <rect x="130" y="188" width="600" height="10" rx="2" fill="#161b22"/>
+  <rect x="130" y="188" width="2" height="10" rx="2" fill="#a371f7" fill-opacity="0.55"/>
+  <text x="738" y="197" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="9" fill="#8b949e">decrypt: 1.2 MiB/s</text>
+  <text x="118" y="256" text-anchor="end" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#e6edf3">64KB</text>
+  <rect x="130" y="214" width="600" height="10" rx="2" fill="#161b22"/>
+  <rect x="130" y="214" width="365" height="10" rx="2" fill="#58a6ff" fill-opacity="1.0"/>
+  <text x="738" y="223" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="9" fill="#8b949e">encrypt: 392.1 MiB/s</text>
+  <rect x="130" y="226" width="600" height="10" rx="2" fill="#161b22"/>
+  <rect x="130" y="226" width="471" height="10" rx="2" fill="#58a6ff" fill-opacity="0.55"/>
+  <text x="738" y="235" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="9" fill="#8b949e">decrypt: 506.3 MiB/s</text>
+  <rect x="130" y="238" width="600" height="10" rx="2" fill="#161b22"/>
+  <rect x="130" y="238" width="89" height="10" rx="2" fill="#3fb950" fill-opacity="1.0"/>
+  <text x="738" y="247" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="9" fill="#8b949e">encrypt: 96.0 MiB/s</text>
+  <rect x="130" y="250" width="600" height="10" rx="2" fill="#161b22"/>
+  <rect x="130" y="250" width="85" height="10" rx="2" fill="#3fb950" fill-opacity="0.55"/>
+  <text x="738" y="259" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="9" fill="#8b949e">decrypt: 92.0 MiB/s</text>
+  <rect x="130" y="262" width="600" height="10" rx="2" fill="#161b22"/>
+  <rect x="130" y="262" width="69" height="10" rx="2" fill="#a371f7" fill-opacity="1.0"/>
+  <text x="738" y="271" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="9" fill="#8b949e">encrypt: 75.1 MiB/s</text>
+  <rect x="130" y="274" width="600" height="10" rx="2" fill="#161b22"/>
+  <rect x="130" y="274" width="65" height="10" rx="2" fill="#a371f7" fill-opacity="0.55"/>
+  <text x="738" y="283" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="9" fill="#8b949e">decrypt: 70.5 MiB/s</text>
+  <text x="118" y="342" text-anchor="end" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#e6edf3">1MB</text>
+  <rect x="130" y="300" width="600" height="10" rx="2" fill="#161b22"/>
+  <rect x="130" y="300" width="600" height="10" rx="2" fill="#58a6ff" fill-opacity="1.0"/>
+  <text x="738" y="309" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="9" fill="#8b949e">encrypt: 643.9 MiB/s</text>
+  <rect x="130" y="312" width="600" height="10" rx="2" fill="#161b22"/>
+  <rect x="130" y="312" width="453" height="10" rx="2" fill="#58a6ff" fill-opacity="0.55"/>
+  <text x="738" y="321" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="9" fill="#8b949e">decrypt: 486.8 MiB/s</text>
+  <rect x="130" y="324" width="600" height="10" rx="2" fill="#161b22"/>
+  <rect x="130" y="324" width="438" height="10" rx="2" fill="#3fb950" fill-opacity="1.0"/>
+  <text x="738" y="333" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="9" fill="#8b949e">encrypt: 470.4 MiB/s</text>
+  <rect x="130" y="336" width="600" height="10" rx="2" fill="#161b22"/>
+  <rect x="130" y="336" width="389" height="10" rx="2" fill="#3fb950" fill-opacity="0.55"/>
+  <text x="738" y="345" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="9" fill="#8b949e">decrypt: 418.5 MiB/s</text>
+  <rect x="130" y="348" width="600" height="10" rx="2" fill="#161b22"/>
+  <rect x="130" y="348" width="379" height="10" rx="2" fill="#a371f7" fill-opacity="1.0"/>
+  <text x="738" y="357" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="9" fill="#8b949e">encrypt: 406.8 MiB/s</text>
+  <rect x="130" y="360" width="600" height="10" rx="2" fill="#161b22"/>
+  <rect x="130" y="360" width="366" height="10" rx="2" fill="#a371f7" fill-opacity="0.55"/>
+  <text x="738" y="369" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="9" fill="#8b949e">decrypt: 393.5 MiB/s</text>
+  <text x="118" y="428" text-anchor="end" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#e6edf3">10MB</text>
+  <rect x="130" y="386" width="600" height="10" rx="2" fill="#161b22"/>
+  <rect x="130" y="386" width="299" height="10" rx="2" fill="#58a6ff" fill-opacity="1.0"/>
+  <text x="738" y="395" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="9" fill="#8b949e">encrypt: 321.4 MiB/s</text>
+  <rect x="130" y="398" width="600" height="10" rx="2" fill="#161b22"/>
+  <rect x="130" y="398" width="268" height="10" rx="2" fill="#58a6ff" fill-opacity="0.55"/>
+  <text x="738" y="407" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="9" fill="#8b949e">decrypt: 287.7 MiB/s</text>
+  <rect x="130" y="410" width="600" height="10" rx="2" fill="#161b22"/>
+  <rect x="130" y="410" width="423" height="10" rx="2" fill="#3fb950" fill-opacity="1.0"/>
+  <text x="738" y="419" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="9" fill="#8b949e">encrypt: 454.4 MiB/s</text>
+  <rect x="130" y="422" width="600" height="10" rx="2" fill="#161b22"/>
+  <rect x="130" y="422" width="386" height="10" rx="2" fill="#3fb950" fill-opacity="0.55"/>
+  <text x="738" y="431" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="9" fill="#8b949e">decrypt: 414.5 MiB/s</text>
+  <rect x="130" y="434" width="600" height="10" rx="2" fill="#161b22"/>
+  <rect x="130" y="434" width="419" height="10" rx="2" fill="#a371f7" fill-opacity="1.0"/>
+  <text x="738" y="443" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="9" fill="#8b949e">encrypt: 450.4 MiB/s</text>
+  <rect x="130" y="446" width="600" height="10" rx="2" fill="#161b22"/>
+  <rect x="130" y="446" width="380" height="10" rx="2" fill="#a371f7" fill-opacity="0.55"/>
+  <text x="738" y="455" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="9" fill="#8b949e">decrypt: 408.3 MiB/s</text>
+  <text x="118" y="514" text-anchor="end" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#e6edf3">100MB</text>
+  <rect x="130" y="472" width="600" height="10" rx="2" fill="#161b22"/>
+  <rect x="130" y="472" width="393" height="10" rx="2" fill="#58a6ff" fill-opacity="1.0"/>
+  <text x="738" y="481" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="9" fill="#8b949e">encrypt: 422.5 MiB/s</text>
+  <rect x="130" y="484" width="600" height="10" rx="2" fill="#161b22"/>
+  <rect x="130" y="484" width="374" height="10" rx="2" fill="#58a6ff" fill-opacity="0.55"/>
+  <text x="738" y="493" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="9" fill="#8b949e">decrypt: 402.1 MiB/s</text>
+  <rect x="130" y="496" width="600" height="10" rx="2" fill="#161b22"/>
+  <rect x="130" y="496" width="333" height="10" rx="2" fill="#3fb950" fill-opacity="1.0"/>
+  <text x="738" y="505" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="9" fill="#8b949e">encrypt: 358.2 MiB/s</text>
+  <rect x="130" y="508" width="600" height="10" rx="2" fill="#161b22"/>
+  <rect x="130" y="508" width="305" height="10" rx="2" fill="#3fb950" fill-opacity="0.55"/>
+  <text x="738" y="517" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="9" fill="#8b949e">decrypt: 328.3 MiB/s</text>
+  <rect x="130" y="520" width="600" height="10" rx="2" fill="#161b22"/>
+  <rect x="130" y="520" width="321" height="10" rx="2" fill="#a371f7" fill-opacity="1.0"/>
+  <text x="738" y="529" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="9" fill="#8b949e">encrypt: 344.7 MiB/s</text>
+  <rect x="130" y="532" width="600" height="10" rx="2" fill="#161b22"/>
+  <rect x="130" y="532" width="341" height="10" rx="2" fill="#a371f7" fill-opacity="0.55"/>
+  <text x="738" y="541" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="9" fill="#8b949e">decrypt: 366.8 MiB/s</text>
+  <line x1="32" y1="582" x2="828" y2="582" stroke="#30363d" stroke-width="1"/>
+  <text x="430" y="598" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10" fill="#6e7681">Higher MiB/s (median) is faster. All profiles use AES-256-GCM for bulk AEAD; differences reflect KEM/header setup and run-to-run variance, not faster AES-GCM.</text>
+</svg>
